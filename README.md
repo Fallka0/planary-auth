@@ -12,6 +12,8 @@ Sign-in methods: email + password (PBKDF2), Google, GitHub. Mail (confirm addres
 4. Refresh with `POST /api/auth/refresh` `{ "refresh_token": "…" }` → a new pair. Refresh tokens are single-use.
 5. Sign out an app with `POST /api/auth/logout` `{ "refresh_token": "…" }`.
 
+**Native apps** (iOS `ASWebAuthenticationSession`, Android Custom Tabs) use a custom URL scheme instead of a website: `returnTo` must then match an entry on `ALLOWED_APP_RETURN_URLS` exactly (no extra path, query or fragment), e.g. `ch.mykyta.apex://auth` for Apex. The pages call it by the app's name (`src/lib/apps.ts`). Everything else is the same: tokens in the fragment, `auto=1` for single sign-on (the iOS session shares Safari's cookies).
+
 People change their name and password at `/account` (`?returnTo=<app URL>` adds a way back).
 
 The API allows CORS from the allowed origins. Access tokens are HS256 JWTs (`sub`, `email`, `name`, `exp`).

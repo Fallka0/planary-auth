@@ -1,4 +1,5 @@
 import type { Child } from "hono/jsx";
+import { returnLabel } from "../lib/apps";
 import { Layout } from "./Layout";
 
 export interface Providers {
@@ -71,7 +72,7 @@ function ReturnHint({ returnTo }: { returnTo: string | null }) {
   if (!returnTo) return null;
   return (
     <p class="au-ret">
-      Afterwards you&rsquo;ll go back to <strong>{new URL(returnTo).host}</strong>
+      Afterwards you&rsquo;ll go back to <strong>{returnLabel(returnTo)}</strong>
     </p>
   );
 }
@@ -514,7 +515,7 @@ export function SettingsPage(p: {
         <p class="au-links">
           {p.returnTo ? (
             <a class="ul" href={p.returnTo}>
-              Back to {new URL(p.returnTo).host}
+              Back to {returnLabel(p.returnTo)}
             </a>
           ) : (
             <a class="ul" href="/">
