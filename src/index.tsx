@@ -27,6 +27,7 @@ import {
   userByEmail,
   userById,
 } from "./lib/db";
+import { appReturnUrls } from "./lib/apps";
 import { ownNameApp, shortName, suggestedName } from "./lib/names";
 import { ACCESS_TOKEN_TTL, signAccessToken, verifyAccessToken } from "./lib/jwt";
 import { mailConfigured, sendNoticeMail, sendResetMail, sendVerifyMail } from "./lib/mail";
@@ -96,12 +97,16 @@ function accountApps(env: Env) {
   return allowedOrigins(env).filter((o) => o.startsWith("https://") && !UNLISTED_APPS.has(new URL(o).host));
 }
 
-/** Only ever send tokens back to apps on the allowlist. */
+/** Only ever send tokens back to apps on the allowlist: websites by origin, native apps by their
+ * exact return URL (a custom scheme has no origin, and nothing may be added to it). */
 function resolveReturnTo(env: Env, raw: string | undefined | null): string | null {
   if (!raw) return null;
   try {
     const url = new URL(raw);
-    return allowedOrigins(env).includes(url.origin) ? url.toString() : null;
+    if (url.protocol === "https:" || url.protocol === "http:") {
+      return allowedOrigins(env).includes(url.origin) ? url.toString() : null;
+    }
+    return appReturnUrls(env).includes(raw) ? raw : null;
   } catch {
     return null;
   }

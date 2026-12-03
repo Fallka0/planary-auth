@@ -4,6 +4,8 @@ export interface Env {
   PUBLIC_URL: string;
   /** Comma-separated origins apps may be sent back to after sign-in. */
   ALLOWED_RETURN_TO_ORIGINS: string;
+  /** Comma-separated exact return URLs of native apps on a custom scheme, e.g. ch.mykyta.apex://auth. */
+  ALLOWED_APP_RETURN_URLS?: string;
   MAIL_FROM: string;
   /** Apps that keep their own names; sign-up from them skips the display name (see lib/names.ts). */
   OWN_NAME_ORIGINS?: string;
